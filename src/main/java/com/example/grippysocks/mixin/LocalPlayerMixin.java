@@ -11,8 +11,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LocalPlayer.class)
 public abstract class LocalPlayerMixin {
 
-    // Runs after vanilla's aiStep (which includes travel()), clearing leftover
-    // drift velocity so the next tick starts from zero.
     @Inject(method = "aiStep", at = @At("TAIL"))
     private void grippysocks$stopDrift(CallbackInfo ci) {
         LocalPlayer self = (LocalPlayer) (Object) this;
