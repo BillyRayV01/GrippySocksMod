@@ -5,6 +5,11 @@
   "name": "Grippy Socks",
   "description": "Stops Creative flight drift: you halt instantly when you release the movement keys.",
   "authors": ["BillyRayV01"],
+  "contact": {
+    "homepage": "https://github.com/BillyRayV01/GrippySocksMod",
+    "sources": "https://github.com/BillyRayV01/GrippySocksMod",
+    "issues": "https://github.com/BillyRayV01/GrippySocksMod/issues"
+  },
   "license": "MIT",
   "environment": "client",
   "mixins": ["grippysocks.mixins.json"],
