@@ -1,0 +1,29 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.8.0
+      - name: Build (retries on download rate limits)
+        run: |
+          for attempt in 1 2 3 4; do
+            gradle build --no-daemon && exit 0
+            echo "Build attempt $attempt failed, retrying in 60s..."
+            sleep 60
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grippysocks
+          path: build/libs/*.jar
