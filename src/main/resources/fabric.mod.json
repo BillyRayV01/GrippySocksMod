@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "grippysocks",
+  "version": "${version}",
+  "name": "Grippy Socks",
+  "description": "Stops Creative flight drift: you halt instantly when you release the movement keys.",
+  "authors": ["BillyRayV01"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["grippysocks.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}
